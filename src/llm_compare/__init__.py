@@ -1,13 +1,17 @@
-"""llm-compare: compara respuestas de varios LLMs y las califica con un juez."""
+"""llm-compare: compara respuestas de varios LLMs, las califica y sintetiza una final."""
 
 import sys
 
+from dotenv import load_dotenv
+
 from llm_compare.compare import ask_all
 from llm_compare.judge import judge
-from llm_compare.providers import get_judge, get_models
+from llm_compare.providers import get_judge, get_models, get_synthesizer
+from llm_compare.synthesizer import synthesize
 
 
 def main() -> None:
+    load_dotenv()  # permite usar un archivo .env fuera de Codespaces
     question = (
         " ".join(sys.argv[1:])
         or "Explica qué es un índice en una base de datos en 3 líneas."
@@ -45,6 +49,10 @@ def main() -> None:
     for letter, name in names.items():
         rationale = rationale.replace(f"respuesta {letter}", name)
         rationale = rationale.replace(f"Answer {letter}", name)
-
     print(f"\nGanador: {names.get(verdict.winner, verdict.winner)}")
     print(f"Por qué: {rationale}")
+
+    print("\n... sintetizando la respuesta final", flush=True)
+    final = synthesize(question, answers, verdict, names, get_judge())
+    print("\n=== RESPUESTA FINAL (lo mejor de cada modelo) ===")
+    print(final)

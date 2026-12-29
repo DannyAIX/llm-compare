@@ -12,7 +12,10 @@ from llm_compare.synthesizer import synthesize
 
 def main() -> None:
     load_dotenv()  # permite usar un archivo .env fuera de Codespaces
-    question = " ".join(sys.argv[1:]) or "Explica qué es un índice en una base de datos en 3 líneas."
+    question = (
+        " ".join(sys.argv[1:])
+        or "Explica qué es un índice en una base de datos en 3 líneas."
+    )
     print(f"Pregunta: {question}")
 
     answers = []
@@ -30,7 +33,9 @@ def main() -> None:
 
     print("\n=== VEREDICTO DEL JUEZ ===")
     ranked = sorted(
-        verdict.scores, key=lambda s: s.accuracy + s.completeness + s.clarity, reverse=True
+        verdict.scores,
+        key=lambda s: s.accuracy + s.completeness + s.clarity,
+        reverse=True,
     )
     for s in ranked:
         total = s.accuracy + s.completeness + s.clarity

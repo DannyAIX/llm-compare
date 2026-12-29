@@ -17,7 +17,10 @@ PROMPT = ChatPromptTemplate.from_messages(
             "and minor details. Do not add facts that are not in the answers. "
             "Be concise: at most about 250 words, well organized. Answer in the same language as the question.",
         ),
-        ("human", "Question:\n{question}\n\nAnswers:\n{answers}\n\nReviewer notes:\n{notes}"),
+        (
+            "human",
+            "Question:\n{question}\n\nAnswers:\n{answers}\n\nReviewer notes:\n{notes}",
+        ),
     ]
 )
 

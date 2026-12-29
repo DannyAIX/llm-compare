@@ -29,7 +29,9 @@ password = os.environ.get("APP_PASSWORD")
 if password and st.text_input("Contraseña", type="password") != password:
     st.stop()
 
-question = st.text_area("Tu pregunta", placeholder="¿Qué es lo mejor para quemar grasa?")
+question = st.text_area(
+    "Tu pregunta", placeholder="¿Qué es lo mejor para quemar grasa?"
+)
 
 if st.button("Comparar", type="primary") and question.strip():
     with st.spinner("Consultando modelos..."):

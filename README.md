@@ -1,5 +1,7 @@
 # llm-compare
 
+**Live demo:** https://llm-compare-danny.streamlit.app (password on request)
+
 Ask the same question to multiple LLMs, have an AI judge score each answer, and get a final answer that combines the best of all of them.
 
 ## Why
@@ -94,7 +96,7 @@ src/llm_compare/
 
 ## Roadmap
 
-- [ ] Web UI (Streamlit)
+- [x] Web UI (Streamlit)
 - [ ] Parallel model calls
 - [ ] Cost per answer
 - [ ] Batch evaluation over a question set
@@ -102,4 +104,4 @@ src/llm_compare/
 ## Author
 
 **Danny Palacios** — Oracle DBA turned AI builder. MBA (INCAE).
-[DEORUMx](https://deorum.pro) · [LinkedIn](https://www.linkedin.com/in/YOUR-PROFILE)
+[DEORUMx](https://deorum.pro) · [LinkedIn](https://www.linkedin.com/in/palaciosdanny)

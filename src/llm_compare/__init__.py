@@ -53,6 +53,9 @@ def main() -> None:
     print(f"Por qué: {rationale}")
 
     print("\n... sintetizando la respuesta final", flush=True)
-    final = synthesize(question, answers, verdict, names, get_judge())
-    print("\n=== RESPUESTA FINAL (lo mejor de cada modelo) ===")
-    print(final)
+    try:
+        final = synthesize(question, answers, verdict, names, get_synthesizer())
+        print("\n=== RESPUESTA FINAL (lo mejor de cada modelo) ===")
+        print(final)
+    except Exception as e:
+        print(f"\nNo se pudo sintetizar la respuesta final: {e}")

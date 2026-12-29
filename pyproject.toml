@@ -1,7 +1,7 @@
 [project]
 name = "llm-compare"
 version = "0.1.0"
-description = "Add your description here"
+description = "Compare answers from multiple LLMs with an AI judge and a synthesized final answer"
 readme = "README.md"
 authors = [
     { name = "Danny Palacios", email = "dannyux@gmail.com" }
